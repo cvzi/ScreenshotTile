@@ -445,14 +445,9 @@ class TakeScreenshotActivity : BaseActivity(),
         val fileNamePattern = prefManager.fileNamePattern
         val useAppData = "saveToStorage" !in prefManager.postScreenshotActions
 
-        if (cutOutRect == null && prefManager.autoCropEnabled) {
-            cutOutRect = Rect(
-                prefManager.autoCropLeft,
-                prefManager.autoCropTop,
-                image.width - prefManager.autoCropRight,
-                image.height - prefManager.autoCropBottom
-            )
-            Log.d(TAG, "Set auto crop to $cutOutRect")
+        if (cutOutRect == null) {
+            cutOutRect = prefManager.autoCropRect(image.width, image.height)
+            if (cutOutRect != null) Log.d(TAG, "Set auto crop to $cutOutRect")
         }
 
         SaveImageHandler(Looper.getMainLooper()).storeImage(

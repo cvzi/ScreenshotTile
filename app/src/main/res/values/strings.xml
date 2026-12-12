@@ -156,6 +156,8 @@
     <string name="take_screenshot">&#x200c;Take a screenshot</string>
     <string name="setting_show_in_portrait_orientation">&#x200c;Show in portrait orientation</string>
     <string name="setting_show_in_landscape_orientation">&#x200c;Show in landscape orientation</string>
+    <string name="setting_auto_crop_portrait">&#x200c;Auto crop portrait screenshots</string>
+    <string name="setting_auto_crop_landscape">&#x200c;Auto crop landscape screenshots</string>
     <string name="setting_show_when_device_is_unlocked">&#x200c;Show when device is unlocked</string>
     <string name="setting_show_when_device_is_locked_on_the_lock_screen">&#x200c;Show when device is locked (on the lock-screen)</string>
     <string name="setting_show_hide_in_specific_apps">&#x200c;Show/Hide in specific apps</string>

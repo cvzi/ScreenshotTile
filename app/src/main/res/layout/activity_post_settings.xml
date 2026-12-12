@@ -236,6 +236,14 @@
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
 
+                <TextView
+                    android:id="@+id/textViewAutoCropScreenSize"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="10dp"
+                    android:text="Screen size:"
+                    tools:ignore="HardcodedText" />
+
                 <androidx.cardview.widget.CardView style="@style/CardViewSecondary">
 
                     <LinearLayout
@@ -249,25 +257,11 @@
                             android:orientation="horizontal">
 
                             <com.google.android.material.switchmaterial.SwitchMaterial
-                                android:id="@+id/switchAutoCrop"
-                                android:layout_width="wrap_content"
+                                android:id="@+id/switchAutoCropPortrait"
+                                android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:text="" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_gravity="center_vertical"
-                                android:layout_weight="1"
-                                android:text="@{strings.notification_crop_screenshot}" />
-
-                            <TextView
-                                android:id="@+id/textViewAutoCropScreenSize"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_weight="0.5"
-                                android:text="Screen size:"
-                                tools:ignore="HardcodedText" />
+                                android:padding="10dp"
+                                android:text="@string/setting_auto_crop_portrait" />
 
                         </LinearLayout>
 
@@ -281,8 +275,8 @@
 
                             <!-- Top -->
                             <EditText
-                                android:id="@+id/editAutoCropTop"
-                                android:layout_width="72dp"
+                                android:id="@+id/editAutoCropPortraitTop"
+                                android:layout_width="120dp"
                                 android:layout_height="wrap_content"
                                 android:layout_marginBottom="8dp"
                                 android:gravity="center"
@@ -298,8 +292,8 @@
 
                                 <!-- Left -->
                                 <EditText
-                                    android:id="@+id/editAutoCropLeft"
-                                    android:layout_width="72dp"
+                                    android:id="@+id/editAutoCropPortraitLeft"
+                                    android:layout_width="120dp"
                                     android:layout_height="wrap_content"
                                     android:layout_marginEnd="24dp"
                                     android:gravity="center"
@@ -308,8 +302,8 @@
 
                                 <!-- Right -->
                                 <EditText
-                                    android:id="@+id/editAutoCropRight"
-                                    android:layout_width="72dp"
+                                    android:id="@+id/editAutoCropPortraitRight"
+                                    android:layout_width="120dp"
                                     android:layout_height="wrap_content"
                                     android:gravity="center"
                                     android:hint="Right px"
@@ -318,12 +312,12 @@
 
                             <!-- Bottom -->
                             <EditText
-                                android:id="@+id/editAutoCropBottom"
-                                android:layout_width="72dp"
+                                android:id="@+id/editAutoCropPortraitBottom"
+                                android:layout_width="120dp"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="8dp"
                                 android:gravity="center"
-                                android:hint="Bottom"
+                                android:hint="Bottom px"
                                 android:inputType="number" />
 
                         </LinearLayout>
@@ -332,6 +326,73 @@
                     </LinearLayout>
 
 
+                </androidx.cardview.widget.CardView>
+
+                <androidx.cardview.widget.CardView style="@style/CardViewSecondary">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:orientation="vertical">
+
+                        <com.google.android.material.switchmaterial.SwitchMaterial
+                            android:id="@+id/switchAutoCropLandscape"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:padding="10dp"
+                            android:text="@string/setting_auto_crop_landscape" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_horizontal"
+                            android:orientation="vertical"
+                            android:padding="16dp">
+
+                            <EditText
+                                android:id="@+id/editAutoCropLandscapeTop"
+                                android:layout_width="120dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="8dp"
+                                android:gravity="center"
+                                android:hint="Top px"
+                                android:inputType="number" />
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:gravity="center"
+                                android:orientation="horizontal">
+
+                                <EditText
+                                    android:id="@+id/editAutoCropLandscapeLeft"
+                                    android:layout_width="120dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginEnd="24dp"
+                                    android:gravity="center"
+                                    android:hint="Left px"
+                                    android:inputType="number" />
+
+                                <EditText
+                                    android:id="@+id/editAutoCropLandscapeRight"
+                                    android:layout_width="120dp"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="center"
+                                    android:hint="Right px"
+                                    android:inputType="number" />
+                            </LinearLayout>
+
+                            <EditText
+                                android:id="@+id/editAutoCropLandscapeBottom"
+                                android:layout_width="120dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:gravity="center"
+                                android:hint="Bottom px"
+                                android:inputType="number" />
+
+                        </LinearLayout>
+                    </LinearLayout>
                 </androidx.cardview.widget.CardView>
 
                 <androidx.cardview.widget.CardView style="@style/CardViewPrimary">

@@ -25,7 +25,7 @@ Note: Some of these features depend on a minimum or maximum Android version.
 
 ## Capture Options
 *   **Partial Screenshot:** Interactive area selector to crop and capture only a specific part of the screen.
-*   **Auto-Crop:** Pre-configure fixed margins (Top, Bottom, Left, Right) to automatically crop every screenshot.
+*   **Auto-Crop:** Configure separate fixed margins (Top, Bottom, Left, Right) for portrait and landscape screenshots.
 *   **Delay Timer:** Configurable delay before capture
     *   **Countdown Display:** Optional visual on-screen countdown timer.
     *   **Tap to Cancel:** Quickly cancel a pending screenshot during the countdown.

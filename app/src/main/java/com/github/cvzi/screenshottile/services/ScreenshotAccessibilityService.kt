@@ -1033,19 +1033,8 @@ class ScreenshotAccessibilityService : AccessibilityService() {
                             fallbackToSimulateScreenshotButton()
                         }
                     } else {
-                        val cutOutRect: Rect? =
-                            if (prefManager.autoCropEnabled) {
-                                val rect = Rect(
-                                    prefManager.autoCropLeft,
-                                    prefManager.autoCropTop,
-                                    bitmap.width - prefManager.autoCropRight,
-                                    bitmap.height - prefManager.autoCropBottom
-                                )
-                                Log.d(TAG, "Set auto crop to $rect")
-                                rect
-                            } else {
-                                null
-                            }
+                        val cutOutRect = prefManager.autoCropRect(bitmap.width, bitmap.height)
+                        if (cutOutRect != null) Log.d(TAG, "Set auto crop to $cutOutRect")
 
                         Log.d(TAG, "saveBitmapToFile() cutOutRect = $cutOutRect")
                         val saveImageResult = saveBitmapToFile(
