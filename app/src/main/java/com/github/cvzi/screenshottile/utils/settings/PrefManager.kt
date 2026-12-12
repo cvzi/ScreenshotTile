@@ -3,6 +3,7 @@ package com.github.cvzi.screenshottile.utils.settings
 import android.content.Context
 import android.content.res.Resources
 import android.graphics.Point
+import android.graphics.Rect
 import android.net.Uri
 import android.util.Log
 import androidx.core.content.edit
@@ -56,6 +57,64 @@ class PrefManager(private val context: Context) {
     }
 
     private val pref = PreferenceManager.getDefaultSharedPreferences(context)
+
+    init {
+        migrateAutoCropPreferences()
+    }
+
+    private fun migrateAutoCropPreferences() {
+        val migrationKey = "auto_crop_orientation_migrated"
+        if (pref.getBoolean(migrationKey, false)) return
+
+        val oldEnabledKey = context.getString(R.string.pref_key_auto_crop_enabled)
+        val oldMargins = listOf(
+            R.string.pref_key_auto_crop_left,
+            R.string.pref_key_auto_crop_top,
+            R.string.pref_key_auto_crop_right,
+            R.string.pref_key_auto_crop_bottom
+        )
+        val newMargins = listOf(
+            listOf(
+                R.string.pref_key_auto_crop_portrait_left,
+                R.string.pref_key_auto_crop_portrait_top,
+                R.string.pref_key_auto_crop_portrait_right,
+                R.string.pref_key_auto_crop_portrait_bottom
+            ),
+            listOf(
+                R.string.pref_key_auto_crop_landscape_left,
+                R.string.pref_key_auto_crop_landscape_top,
+                R.string.pref_key_auto_crop_landscape_right,
+                R.string.pref_key_auto_crop_landscape_bottom
+            )
+        )
+        pref.edit(commit = true) {
+            for (newEnabledRes in listOf(
+                R.string.pref_key_auto_crop_portrait_enabled,
+                R.string.pref_key_auto_crop_landscape_enabled
+            )) {
+                val newKey = context.getString(newEnabledRes)
+                if (!pref.contains(newKey)) {
+                    putBoolean(newKey, pref.getBoolean(oldEnabledKey, false))
+                }
+            }
+            for (newMarginKeys in newMargins) {
+                for ((oldRes, newRes) in oldMargins.zip(newMarginKeys)) {
+                    val newKey = context.getString(newRes)
+                    if (!pref.contains(newKey)) {
+                        putString(newKey, pref.getString(context.getString(oldRes), "0"))
+                    }
+                }
+            }
+            putBoolean(migrationKey, true)
+        }
+    }
+
+    private fun getCropMargin(key: Int): Int =
+        pref.getString(context.getString(key), "0")?.toIntOrNull() ?: 0
+
+    private fun setCropMargin(key: Int, value: Int) = pref.edit {
+        putString(context.getString(key), value.toString())
+    }
 
     private fun getBooleanRes(resId: Int, default: Boolean): Boolean {
         return try {
@@ -862,65 +921,73 @@ class PrefManager(private val context: Context) {
             )
         }
 
-    var autoCropEnabled: Boolean
+    var autoCropPortraitEnabled: Boolean
         get() = pref.getBoolean(
-            context.getString(R.string.pref_key_auto_crop_enabled),
+            context.getString(R.string.pref_key_auto_crop_portrait_enabled),
             false
         )
         set(value) = pref.edit {
             putBoolean(
-                context.getString(R.string.pref_key_auto_crop_enabled),
+                context.getString(R.string.pref_key_auto_crop_portrait_enabled),
                 value
             )
         }
 
-    var autoCropLeft: Int
-        get() = pref.getString(
-            context.getString(R.string.pref_key_auto_crop_left),
-            "0"
-        )?.toIntOrNull() ?: 0
+    var autoCropPortraitLeft: Int
+        get() = getCropMargin(R.string.pref_key_auto_crop_portrait_left)
+        set(value) = setCropMargin(R.string.pref_key_auto_crop_portrait_left, value)
+
+    var autoCropPortraitTop: Int
+        get() = getCropMargin(R.string.pref_key_auto_crop_portrait_top)
+        set(value) = setCropMargin(R.string.pref_key_auto_crop_portrait_top, value)
+
+    var autoCropPortraitRight: Int
+        get() = getCropMargin(R.string.pref_key_auto_crop_portrait_right)
+        set(value) = setCropMargin(R.string.pref_key_auto_crop_portrait_right, value)
+
+    var autoCropPortraitBottom: Int
+        get() = getCropMargin(R.string.pref_key_auto_crop_portrait_bottom)
+        set(value) = setCropMargin(R.string.pref_key_auto_crop_portrait_bottom, value)
+
+    var autoCropLandscapeEnabled: Boolean
+        get() = pref.getBoolean(context.getString(R.string.pref_key_auto_crop_landscape_enabled), false)
         set(value) = pref.edit {
-            putString(
-                context.getString(R.string.pref_key_auto_crop_left),
-                value.toString()
-            )
+            putBoolean(context.getString(R.string.pref_key_auto_crop_landscape_enabled), value)
         }
 
-    var autoCropTop: Int
-        get() = pref.getString(
-            context.getString(R.string.pref_key_auto_crop_top),
-            "0"
-        )?.toIntOrNull() ?: 0
-        set(value) = pref.edit {
-            putString(
-                context.getString(R.string.pref_key_auto_crop_top),
-                value.toString()
-            )
-        }
+    var autoCropLandscapeLeft: Int
+        get() = getCropMargin(R.string.pref_key_auto_crop_landscape_left)
+        set(value) = setCropMargin(R.string.pref_key_auto_crop_landscape_left, value)
 
-    var autoCropRight: Int
-        get() = pref.getString(
-            context.getString(R.string.pref_key_auto_crop_right),
-            "0"
-        )?.toIntOrNull() ?: 0
-        set(value) = pref.edit {
-            putString(
-                context.getString(R.string.pref_key_auto_crop_right),
-                value.toString()
-            )
-        }
+    var autoCropLandscapeTop: Int
+        get() = getCropMargin(R.string.pref_key_auto_crop_landscape_top)
+        set(value) = setCropMargin(R.string.pref_key_auto_crop_landscape_top, value)
 
-    var autoCropBottom: Int
-        get() = pref.getString(
-            context.getString(R.string.pref_key_auto_crop_bottom),
-            "0"
-        )?.toIntOrNull() ?: 0
-        set(value) = pref.edit {
-            putString(
-                context.getString(R.string.pref_key_auto_crop_bottom),
-                value.toString()
+    var autoCropLandscapeRight: Int
+        get() = getCropMargin(R.string.pref_key_auto_crop_landscape_right)
+        set(value) = setCropMargin(R.string.pref_key_auto_crop_landscape_right, value)
+
+    var autoCropLandscapeBottom: Int
+        get() = getCropMargin(R.string.pref_key_auto_crop_landscape_bottom)
+        set(value) = setCropMargin(R.string.pref_key_auto_crop_landscape_bottom, value)
+
+    fun autoCropRect(width: Int, height: Int): Rect? {
+        return if (width > height) {
+            if (!autoCropLandscapeEnabled) null else Rect(
+                autoCropLandscapeLeft,
+                autoCropLandscapeTop,
+                width - autoCropLandscapeRight,
+                height - autoCropLandscapeBottom
+            )
+        } else {
+            if (!autoCropPortraitEnabled) null else Rect(
+                autoCropPortraitLeft,
+                autoCropPortraitTop,
+                width - autoCropPortraitRight,
+                height - autoCropPortraitBottom
             )
         }
+    }
 
     data class ScreenshotHistoryItem(val uri: Uri, val date: Date, val file: File?)
 

@@ -11,6 +11,7 @@ import android.view.View
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.CompoundButton
+import android.widget.EditText
 import androidx.core.widget.addTextChangedListener
 import androidx.databinding.DataBindingUtil
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -79,38 +80,20 @@ class PostSettingsActivity : BaseAppCompatActivity() {
         binding.buttonHistory.setOnClickListener {
             startActivity(Intent(this, HistoryActivity::class.java))
         }
-        binding.switchAutoCrop.setOnCheckedChangeListener { _, isChecked ->
-            Log.v(TAG, "switchAutoCrop: $isChecked")
-            prefManager.autoCropEnabled = isChecked
+        binding.switchAutoCropPortrait.setOnCheckedChangeListener { _, isChecked ->
+            prefManager.autoCropPortraitEnabled = isChecked
         }
-        binding.editAutoCropLeft.apply {
-            addTextChangedListener { editable ->
-                Log.v(TAG, "editAutoCropLeft: $editable")
-                prefManager.autoCropLeft = editable.toString().toIntOrNull() ?: 0
-                return@addTextChangedListener
-            }
+        binding.switchAutoCropLandscape.setOnCheckedChangeListener { _, isChecked ->
+            prefManager.autoCropLandscapeEnabled = isChecked
         }
-        binding.editAutoCropTop.apply {
-            addTextChangedListener { editable ->
-                Log.v(TAG, "editAutoCropTop: $editable")
-                prefManager.autoCropTop = editable.toString().toIntOrNull() ?: 0
-                return@addTextChangedListener
-            }
-        }
-        binding.editAutoCropRight.apply {
-            addTextChangedListener { editable ->
-                Log.v(TAG, "editAutoCropRight: $editable")
-                prefManager.autoCropRight = editable.toString().toIntOrNull() ?: 0
-                return@addTextChangedListener
-            }
-        }
-        binding.editAutoCropBottom.apply {
-            addTextChangedListener { editable ->
-                Log.v(TAG, "editAutoCropBottom: $editable")
-                prefManager.autoCropBottom = editable.toString().toIntOrNull() ?: 0
-                return@addTextChangedListener
-            }
-        }
+        bindCropMargin(binding.editAutoCropPortraitLeft) { prefManager.autoCropPortraitLeft = it }
+        bindCropMargin(binding.editAutoCropPortraitTop) { prefManager.autoCropPortraitTop = it }
+        bindCropMargin(binding.editAutoCropPortraitRight) { prefManager.autoCropPortraitRight = it }
+        bindCropMargin(binding.editAutoCropPortraitBottom) { prefManager.autoCropPortraitBottom = it }
+        bindCropMargin(binding.editAutoCropLandscapeLeft) { prefManager.autoCropLandscapeLeft = it }
+        bindCropMargin(binding.editAutoCropLandscapeTop) { prefManager.autoCropLandscapeTop = it }
+        bindCropMargin(binding.editAutoCropLandscapeRight) { prefManager.autoCropLandscapeRight = it }
+        bindCropMargin(binding.editAutoCropLandscapeBottom) { prefManager.autoCropLandscapeBottom = it }
 
         val screenSize = realScreenSize(this)
         binding.textViewAutoCropScreenSize.text =
@@ -216,6 +199,16 @@ class PostSettingsActivity : BaseAppCompatActivity() {
         super.onResume()
 
         loadSettings()
+    }
+
+    private fun bindCropMargin(editText: EditText, save: (Int) -> Unit) {
+        editText.addTextChangedListener { editable ->
+            save(editable.toString().toIntOrNull() ?: 0)
+        }
+    }
+
+    private fun loadCropMargin(editText: EditText, value: Int) {
+        editText.setText(if (value != 0) value.toString() else "")
     }
 
     private fun disableUseSystemDefaults() {
@@ -361,12 +354,17 @@ class PostSettingsActivity : BaseAppCompatActivity() {
             POST_ACTION_OPEN_SHARE in postScreenshotActions
         )
 
-        binding.switchAutoCrop.isChecked = prefManager.autoCropEnabled
+        binding.switchAutoCropPortrait.isChecked = prefManager.autoCropPortraitEnabled
+        binding.switchAutoCropLandscape.isChecked = prefManager.autoCropLandscapeEnabled
 
-        binding.editAutoCropLeft.setText(if (prefManager.autoCropLeft != 0) prefManager.autoCropLeft.toString() else "")
-        binding.editAutoCropTop.setText(if (prefManager.autoCropTop != 0) prefManager.autoCropTop.toString() else "")
-        binding.editAutoCropRight.setText(if (prefManager.autoCropRight != 0) prefManager.autoCropRight.toString() else "")
-        binding.editAutoCropBottom.setText(if (prefManager.autoCropBottom != 0) prefManager.autoCropBottom.toString() else "")
+        loadCropMargin(binding.editAutoCropPortraitLeft, prefManager.autoCropPortraitLeft)
+        loadCropMargin(binding.editAutoCropPortraitTop, prefManager.autoCropPortraitTop)
+        loadCropMargin(binding.editAutoCropPortraitRight, prefManager.autoCropPortraitRight)
+        loadCropMargin(binding.editAutoCropPortraitBottom, prefManager.autoCropPortraitBottom)
+        loadCropMargin(binding.editAutoCropLandscapeLeft, prefManager.autoCropLandscapeLeft)
+        loadCropMargin(binding.editAutoCropLandscapeTop, prefManager.autoCropLandscapeTop)
+        loadCropMargin(binding.editAutoCropLandscapeRight, prefManager.autoCropLandscapeRight)
+        loadCropMargin(binding.editAutoCropLandscapeBottom, prefManager.autoCropLandscapeBottom)
 
         binding.spinnerAudioSink.setSelection(audioSinkKeys.indexOf(prefManager.soundNotificationSink))
         prefManager.soundNotificationDuration.also { ms ->
